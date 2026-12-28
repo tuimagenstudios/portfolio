@@ -41,16 +41,19 @@
   --violet-dim:rgba(168,85,247,0.12);
   --text:#e8f4ff;
   --sub:#7a9ab8;
-  --muted:#3d5a73;
+  --muted:#8aa6c0;
+  --parrafo:15px;
 }
+@media(max-width:760px){:root{--parrafo:16px}}
 body{
   background:var(--bg);
   color:var(--text);
   font-family: Arial, Helvetica, sans-serif;
-  font-size:14px;
+  font-size:var(--parrafo);
   line-height:1.6;
   overflow-x:hidden;
 }
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 
 /* grid bg */
 .bg-grid{
@@ -65,23 +68,24 @@ body{
 .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:56px 24px 80px}
 
 /* ── HERO ── */
-.hero{padding-bottom:56px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 160px;gap:32px;align-items:center}
-@media(max-width:580px){.hero{grid-template-columns:1fr}.photo-col{display:none}}
+.hero{padding-bottom:56px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:32px;align-items:center}
+@media(max-width:580px){.hero{grid-template-columns:minmax(0,1fr)}.photo-col{display:none}}
 
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:20px}
-.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);animation:blink 1.4s ease-in-out infinite}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:20px}
+.eyebrow-dot{flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--cyan);animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.15}}
 
 h1{font-family: Arial, Helvetica, sans-serif;font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:14px;color:#fff}
 .cyan{color:var(--cyan)}
-.hero-sub{font-size:0.88rem;color:var(--sub);line-height:1.75;max-width:460px;margin-bottom:24px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.hero-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--cyan),var(--green));color:#00080f;font-family:Arial, Helvetica, sans-serif;font-weight:800;font-size:0.78rem;padding:11px 18px;border-radius:100px;border:1px solid rgba(0,224,255,0.4);text-decoration:none;line-height:1;letter-spacing:0.2px;box-shadow:0 0 22px rgba(0,224,255,0.12);transition:opacity 0.2s,transform 0.2s}
+.hero-sub{font-size:var(--parrafo);color:var(--sub);line-height:1.75;max-width:520px;margin-bottom:12px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 20px}
+.hero-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:linear-gradient(135deg,var(--cyan),var(--green));color:#00080f;font-family:Arial, Helvetica, sans-serif;font-weight:800;font-size:16px;text-align:center;padding:11px 20px;border-radius:100px;border:1px solid rgba(0,224,255,0.4);text-decoration:none;line-height:1.25;letter-spacing:0.2px;box-shadow:0 0 22px rgba(0,224,255,0.12);transition:opacity 0.2s,transform 0.2s}
+.hero-btn.sec-btn{background:transparent;color:var(--cyan);border:1.5px solid var(--cyan);box-shadow:none}
 .hero-btn:hover{opacity:0.9;transform:translateY(-2px);text-decoration:none}
 @media(max-width:480px){.hero-actions{flex-direction:column}.hero-btn{width:100%}}
 
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{padding:4px 13px;border-radius:100px;font-size:0.7rem;font-weight:600;letter-spacing:0.5px;border:1px solid}
+.pill{padding:4px 13px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:0.5px;border:1px solid}
 .pill-c{border-color:rgba(0,224,255,0.3);color:var(--cyan);background:var(--cyan-dim)}
 .pill-g{border-color:rgba(0,255,136,0.3);color:var(--green);background:var(--green-dim)}
 .pill-v{border-color:rgba(168,85,247,0.3);color:var(--violet);background:var(--violet-dim)}
@@ -89,75 +93,67 @@ h1{font-family: Arial, Helvetica, sans-serif;font-size:clamp(1.9rem,4.5vw,3rem);
 .photo-col{position:relative;display:flex;justify-content:center}
 .photo-col img{width:148px;height:148px;object-fit:cover;border-radius:12px;border:2px solid rgba(0,224,255,0.3);display:block;transform:scaleX(-1)}
 .photo-col::before{content:'';position:absolute;inset:-6px;border-radius:16px;border:1px solid rgba(0,224,255,0.12)}
-.avail-badge{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--green);color:#001a0a;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:100px;white-space:nowrap}
+.avail-badge{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#001a0a;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:100px;white-space:nowrap}
 @media(max-width:580px){.photo-col{display:none}}
-
-/* ── STATS ── */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:40px 0 0}
-@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{padding:18px 10px;text-align:center}
-.stat+.stat{border-left:1px solid var(--border)}
-@media(max-width:480px){.stat:nth-child(3){border-left:none;border-top:1px solid var(--border)}.stat:nth-child(4){border-top:1px solid var(--border)}}
-.stat-n{font-family:Arial, Helvetica, sans-serif;font-size:1.6rem;font-weight:800;color:var(--cyan);line-height:1}
-.stat-l{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-top:5px}
 
 /* ── SECTION DIVIDER ── */
 .sec{display:flex;align-items:center;gap:14px;margin:52px 0 24px}
-.sec-line{flex:1;height:1px;background:var(--border)}
-.sec-label{font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.sec-line{flex:1;min-width:12px;height:1px;background:var(--border)}
+.sec-label{font-size:13px;letter-spacing:2px;text-transform:uppercase;text-align:center;color:var(--muted)}
 
 /* ── SERVICES ── */
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:560px){.services{grid-template-columns:1fr}}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.services{grid-template-columns:minmax(0,1fr)}}
 .svc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color 0.25s,transform 0.25s;position:relative;overflow:hidden}
 .svc:hover{border-color:var(--border-h);transform:translateY(-4px)}
 .svc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
 .svc-c::before{background:linear-gradient(90deg,var(--cyan),transparent)}
 .svc-g::before{background:linear-gradient(90deg,var(--green),transparent)}
 .svc-v::before{background:linear-gradient(90deg,var(--violet),transparent)}
-.svc-num{font-family:Arial, Helvetica, sans-serif;font-size:0.65rem;color:var(--muted);font-weight:700;letter-spacing:2px;margin-bottom:12px}
-.svc h3{font-family:Arial, Helvetica, sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:8px;color:#fff}
-.svc p{font-size:0.78rem;color:var(--sub);line-height:1.65}
-.svc-branch{font-size:0.65rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-top:14px}
+.svc-num{font-family:Arial, Helvetica, sans-serif;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:2px;margin-bottom:12px}
+.svc h3{font-family:Arial, Helvetica, sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:8px;color:#fff;line-height:1.3}
+.svc p{font-size:var(--parrafo);color:var(--sub);line-height:1.65}
+.svc-branch{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-top:14px}
 .bc{color:var(--cyan)}.bg2{color:var(--green)}.bv{color:var(--violet)}
+.svc-extra{font-size:var(--parrafo);color:var(--sub);margin-top:18px}
+.svc-extra a{color:var(--cyan);font-weight:700}
 
 /* ── CERTS ── */
-.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:520px){.certs{grid-template-columns:1fr}}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.certs{grid-template-columns:minmax(0,1fr)}}
 .cert{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;transition:border-color 0.2s}
 .cert:hover{border-color:rgba(0,224,255,0.25)}
 .cert-icon{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:var(--cyan-dim);border:1px solid rgba(0,224,255,0.2);display:flex;align-items:center;justify-content:center;font-size:16px}
-.cert-name{font-size:0.82rem;font-weight:600;color:#fff;margin-bottom:4px;line-height:1.3}
-.cert-courses{font-size:0.7rem;color:var(--sub);line-height:1.5;margin-bottom:6px}
+.cert-name{font-size:var(--parrafo);font-weight:600;color:#fff;margin-bottom:4px;line-height:1.3}
+.cert-courses{font-size:var(--parrafo);color:var(--sub);line-height:1.5;margin-bottom:8px}
 .cert-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cert-date{font-size:0.65rem;color:var(--cyan);font-weight:600;letter-spacing:0.5px}
-.cert-verify{font-size:0.62rem;background:var(--green-dim);border:1px solid rgba(0,255,136,0.2);color:var(--green);padding:2px 8px;border-radius:100px;font-weight:600}
+.cert-date{font-size:13px;color:var(--cyan);font-weight:600;letter-spacing:0.5px}
+.cert-decl{font-size:13px;border:1px solid rgba(138,166,192,0.35);color:var(--muted);padding:2px 8px;border-radius:100px}
 
 /* ── PORTFOLIO ── */
-.clientes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:520px){.clientes{grid-template-columns:1fr}}
+.clientes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.clientes{grid-template-columns:minmax(0,1fr)}}
 .ccard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .25s,transform .25s}
 .ccard:hover{border-color:var(--border-h);transform:translateY(-3px)}
 .ccard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--border)}
 .cbody{padding:18px 20px 20px}
-.clugar{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
-.ccard h3{font-size:1rem;font-weight:700;color:#fff;margin:4px 0 8px}
-.ccard p{font-size:.78rem;color:var(--sub);line-height:1.65;margin-bottom:12px}
-.cver{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:700;color:var(--cyan)}
-.ccard-ancha{grid-column:span 2;display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
+.clugar{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan)}
+.ccard h3{font-size:1.15rem;font-weight:700;color:#fff;margin:4px 0 8px;line-height:1.3}
+.estado{display:inline-block;font-size:13px;font-weight:700;color:var(--text);border:1px solid var(--border-h);border-radius:8px;padding:3px 10px;margin-bottom:10px}
+.ccard p{font-size:var(--parrafo);color:var(--sub);line-height:1.65;margin-bottom:12px}
+.cver{display:inline-block;margin-top:12px;font-size:15px;font-weight:700;color:var(--cyan)}
+.ccard-ancha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
 .ccard-ancha img{height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--border)}
-@media(max-width:760px){.ccard-ancha{grid-column:1/-1;display:block}.ccard-ancha img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:left top;border-right:0;border-bottom:1px solid var(--border)}}
-.portfolio{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:520px){.portfolio{grid-template-columns:1fr}}
+@media(max-width:760px){.ccard-ancha{display:block}.ccard-ancha img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:left top;border-right:0;border-bottom:1px solid var(--border)}}
+.portfolio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.portfolio{grid-template-columns:minmax(0,1fr)}}
 .pcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;overflow:hidden;transition:border-color 0.25s,transform 0.25s}
 .pcard:hover{border-color:var(--border-h);transform:translateY(-3px)}
-.pcard-full{grid-column:span 2}
-@media(max-width:520px){.pcard-full{grid-column:span 1}}
 .pcard-bg{position:absolute;bottom:-6px;right:10px;font-family:Arial, Helvetica, sans-serif;font-size:4rem;font-weight:800;color:rgba(0,224,255,0.04);line-height:1;user-select:none}
-.pcard h3{font-family:Arial, Helvetica, sans-serif;font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:8px}
-.pcard p{font-size:0.78rem;color:var(--sub);line-height:1.65;margin-bottom:12px}
+.pcard h3{font-family:Arial, Helvetica, sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
+.pcard p{font-size:var(--parrafo);color:var(--sub);line-height:1.65;margin-bottom:12px}
 .ptags{display:flex;flex-wrap:wrap;gap:6px}
-.pt{padding:3px 9px;border-radius:100px;font-size:0.63rem;font-weight:600;letter-spacing:0.4px}
+.pt{padding:3px 9px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:0.4px}
 .pt-c{background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,224,255,0.2)}
 .pt-g{background:var(--green-dim);color:var(--green);border:1px solid rgba(0,255,136,0.2)}
 .pt-v{background:var(--violet-dim);color:var(--violet);border:1px solid rgba(168,85,247,0.2)}
@@ -166,25 +162,25 @@ h1{font-family: Arial, Helvetica, sans-serif;font-size:clamp(1.9rem,4.5vw,3rem);
 .langs{display:flex;gap:12px;flex-wrap:wrap}
 .lang{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 18px}
 .lang-flag{font-size:18px}
-.lang-name{font-size:0.8rem;font-weight:500;color:#fff}
-.lang-level{font-size:0.68rem;color:var(--sub)}
+.lang-name{font-size:var(--parrafo);font-weight:500;color:#fff}
+.lang-level{font-size:13px;color:var(--sub)}
 
 /* ── CTA ── */
 .cta-box{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden}
 .cta-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,224,255,0.03),transparent 60%);pointer-events:none}
-@media(max-width:520px){.cta-box{flex-direction:column;text-align:center}}
-.cta-box h2{font-family:Arial, Helvetica, sans-serif;font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:6px}
-.cta-box p{font-size:0.8rem;color:var(--sub);max-width:380px;line-height:1.65}
-.cta-actions{flex-shrink:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:250px}
-.cta-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:var(--cyan);color:#00080f;font-family:Arial, Helvetica, sans-serif;font-weight:700;font-size:0.82rem;padding:12px 24px;border-radius:100px;border:none;cursor:pointer;letter-spacing:0.3px;transition:opacity 0.2s,transform 0.2s;white-space:nowrap;text-decoration:none;line-height:1}
+@media(max-width:600px){.cta-box{flex-direction:column;text-align:center;padding:28px 20px}}
+.cta-box h2{font-family:Arial, Helvetica, sans-serif;font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.3}
+.cta-box p{font-size:var(--parrafo);color:var(--sub);max-width:380px;line-height:1.65}
+.cta-actions{position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:300px;max-width:100%}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--cyan);color:#00080f;font-family:Arial, Helvetica, sans-serif;font-weight:700;font-size:16px;text-align:center;padding:11px 20px;border-radius:100px;letter-spacing:0.3px;transition:opacity 0.2s,transform 0.2s;text-decoration:none;line-height:1.25}
 .cta-btn:hover{opacity:0.85;transform:scale(1.03);text-decoration:none}
-.cta-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:Arial, Helvetica, sans-serif;font-size:0.8rem;font-weight:700;color:var(--cyan);text-decoration:none;border:1.5px solid var(--cyan);border-radius:100px;padding:11px 22px;line-height:1;white-space:nowrap;transition:background 0.2s,color 0.2s}
+.cta-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-family:Arial, Helvetica, sans-serif;font-size:16px;font-weight:700;color:var(--cyan);text-align:center;text-decoration:none;border:1.5px solid var(--cyan);border-radius:100px;padding:11px 18px;line-height:1.25;transition:background 0.2s,color 0.2s}
 .cta-link:hover{background:rgba(0,224,255,0.12);color:#fff;text-decoration:none}
-@media(max-width:520px){.cta-actions{align-items:center;width:100%}.cta-btn{width:100%;max-width:260px}.cta-link{text-align:center}}
 
 /* footer */
-footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
+footer{text-align:center;padding:36px 16px 0;color:var(--muted)}
 .footer-brand{font-family:Arial, Helvetica, sans-serif;font-weight:800;font-size:1rem;color:var(--cyan);letter-spacing:1px;margin-bottom:6px}
+@media(max-width:760px){.tm-firma nav a{display:inline-flex;align-items:center;min-height:44px;font-size:16px!important}}
 
 @page{size:A4;margin:0}
 @media print{
@@ -192,11 +188,14 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
   body{min-height:100vh}
   .wrap{max-width:none;width:100%;padding:42px 42px 56px}
   .bg-grid{position:fixed}
-  .svc,.cert,.pcard,.cta-box,.stats{break-inside:avoid;page-break-inside:avoid}
+  .svc,.cert,.pcard,.cta-box{break-inside:avoid;page-break-inside:avoid}
   footer{padding:28px 42px 36px}
   .hero-actions{display:none}
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="alternate icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 </head>
 <body>
 <div class="bg-grid"></div>
@@ -206,11 +205,12 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
   <section class="hero" aria-labelledby="hero-title">
     <div>
       <div class="eyebrow"><span class="eyebrow-dot"></span>Portfolio 2026 · Tuimagen Studio</div>
-      <h1 id="hero-title">Diseño que piensa.<br><span class="cyan">IA que trabaja.</span></h1>
-      <p class="hero-sub">Soy Natalia Valeria García — fundadora de Tuimagen Studio. Soy especialista junior en Google Ads, con nueve certificaciones oficiales, y sumo diseño gráfico e inteligencia artificial para que los negocios sean encontrados por quienes los buscan. Atiendo en español.</p>
+      <h1 id="hero-title">Mirá cómo resolvimos <span class="cyan">un problema parecido al tuyo</span></h1>
+      <p class="hero-sub">Explorá las webs, los contenidos y las automatizaciones que preparamos para negocios y organizaciones. En cada proyecto te contamos qué se publicó y qué quedó como propuesta.</p>
+      <p class="hero-sub">Soy Natalia Valeria García, fundadora de Tuimagen Studio. Atiendo en español.</p>
       <div class="hero-actions">
-        <a href="/portfolio-natalia-garcia-tuimagen-studio-2026.pdf" download class="hero-btn">Descargar portfolio PDF</a>
-        <a href="/CV-Natalia-Garcia-Google-Ads-Junior.pdf" download class="hero-btn">Descargar CV PDF</a>
+        <a href="#clientes" class="hero-btn">Ver trabajos</a>
+        <a href="https://tuimagenstudios.com/hablemos/?origen=portafolio" class="hero-btn sec-btn">Contarle mi proyecto a Natalia</a>
       </div>
       <div class="pills">
         <span class="pill pill-c">Google Ads</span>
@@ -227,12 +227,121 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
     </div>
   </section>
 
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat"><div class="stat-n">9</div><div class="stat-l">Certificaciones Google Ads</div></div>
-    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Servicios</div></div>
-    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Clientes reales</div></div>
-    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Casos de estudio</div></div>
+  <!-- CLIENTES REALES -->
+  <div class="sec" id="clientes"><div class="sec-line"></div><span class="sec-label">Clientes reales</span><div class="sec-line"></div></div>
+  <div class="clientes">
+    <a class="ccard" href="casos/ac-taller/">
+      <img src="kit-ac-taller/img/foto-web-computadora.jpg" alt="Web de AC-Taller" loading="lazy">
+      <div class="cbody"><span class="clugar">Taller mecánico · Azul</span><h3>AC-Taller</h3>
+      <span class="estado">Web publicada · Ads propuesto</span>
+      <p>Web con dominio propio, 7 simuladores interactivos, curso gratuito de 5 módulos, reels, video de YouTube y propuesta de Google Ads.</p>
+      <div class="ptags"><span class="pt pt-c">Web</span><span class="pt pt-c">Google Ads</span><span class="pt pt-g">Contenido</span></div><span class="cver">Ver caso →</span></div>
+    </a>
+    <a class="ccard" href="casos/cata/">
+      <img src="regalo-cata/img/foto-web-computadora.jpg" alt="Web de Cata velas y aromas" loading="lazy">
+      <div class="cbody"><span class="clugar">Velas y aromas · Azul y Tandil</span><h3>Cata velas y aromas</h3>
+      <span class="estado">Web y kit entregados · Ads propuesto</span>
+      <p>Su primera web, con dominio y Search Console, y una propuesta de Google Ads local para dos ciudades.</p>
+      <div class="ptags"><span class="pt pt-c">Web</span><span class="pt pt-c">Google Ads</span><span class="pt pt-c">SEO local</span></div><span class="cver">Ver caso →</span></div>
+    </a>
+    <a class="ccard" href="casos/maquies/">
+      <img src="casos/img/maquies-paso.jpg" alt="Propuesta para MAQUIES" loading="lazy">
+      <div class="cbody"><span class="clugar">Máquinas de coser · Adrogué</span><h3>MAQUIES</h3>
+      <span class="estado">Propuesta y piezas entregadas</span>
+      <p>Propuesta de mejora de la tienda con paso a paso, Google y Google Maps, y contenido listo: 2 reels, carrusel, posts y destacados.</p>
+      <div class="ptags"><span class="pt pt-c">Tienda online</span><span class="pt pt-c">Google</span><span class="pt pt-g">Instagram</span></div><span class="cver">Ver caso →</span></div>
+    </a>
+    <a class="ccard" href="casos/transmitiendo-vida/">
+      <img src="casos/img/tv-escritorio.jpg?v=2" alt="Web de Transmitiendo Vida" loading="lazy">
+      <div class="cbody"><span class="clugar">Iglesia · Temperley</span><h3>Transmitiendo Vida</h3>
+      <span class="estado">Web y agenda publicadas</span>
+      <p>Web renovada en bordó, con agenda y avisos que se actualizan desde una planilla y vencen solos. La seguimos administrando.</p>
+      <div class="ptags"><span class="pt pt-c">Web</span><span class="pt pt-g">Google Sheets</span><span class="pt pt-g">Gestión</span></div><span class="cver">Ver caso →</span></div>
+    </a>
+    <a class="ccard" href="casos/apatheia/">
+      <img src="casos/img/ap-escritorio.jpg" alt="Carta digital de Apatheia Coffee" loading="lazy">
+      <div class="cbody"><span class="clugar">Cafetería · Azul</span><h3>Apatheia Coffee</h3>
+      <span class="estado">Carta digital en línea</span>
+      <p>Carta digital por QR con sus fotos, en español e inglés, que la dueña actualiza desde Google Sheets.</p>
+      <div class="ptags"><span class="pt pt-c">Carta QR</span><span class="pt pt-g">Google Sheets</span><span class="pt pt-g">Bilingüe</span></div><span class="cver">Ver caso →</span></div>
+    </a>
+  </div>
+
+  <!-- CAMPAÑA PROPIA -->
+  <div class="sec" id="proyectos"><div class="sec-line"></div><span class="sec-label">Campaña propia</span><div class="sec-line"></div></div>
+  <a class="ccard ccard-ancha" href="casos/google-ads-bots/">
+    <img src="casos/google-ads-bots/portada.jpg" alt="Informe de la campaña de Google Ads" loading="lazy">
+    <div class="cbody"><span class="clugar">Google Ads · Campaña propia · Buenos Aires</span><h3>Diagnóstico de una campaña propia que no llegó a publicarse</h3>
+    <p>El informe que entregamos a cada cliente, aplicado a nuestra campaña de búsqueda: configuración, diagnóstico, intención de cada palabra clave, negativas, eficacia del anuncio, medición y plan de relanzamiento de 30 días.</p>
+    <div class="ptags"><span class="pt pt-c">Google Ads</span><span class="pt pt-c">Búsqueda</span><span class="pt pt-c">Diagnóstico</span><span class="pt pt-g">Informe PDF</span></div><span class="cver">Ver caso e informe →</span></div>
+  </a>
+
+  <!-- EJERCICIO -->
+  <div class="sec"><div class="sec-line"></div><span class="sec-label">Ejercicio con datos públicos</span><div class="sec-line"></div></div>
+  <div class="pcard">
+    <h3>Mini auditorías de Google Ads</h3>
+    <p>Tres casos de estudio de dos páginas, hechos con información pública de las webs, no con clientes: un estudio jurídico de Córdoba, un centro odontológico de Buenos Aires y una farmacia con tienda online de Rosario. Cada uno incluye estructura de cuenta, grupos de anuncios, concordancias, negativas iniciales y extensiones.</p>
+    <div class="ptags">
+      <span class="pt pt-c">Google Ads</span>
+      <span class="pt pt-c">Auditoría</span>
+      <span class="pt pt-c">Palabras clave</span>
+      <span class="pt pt-c">Casos de estudio</span>
+    </div>
+  </div>
+
+  <!-- OTROS TRABAJOS -->
+  <div class="sec"><div class="sec-line"></div><span class="sec-label">Otros trabajos</span><div class="sec-line"></div></div>
+  <div class="portfolio">
+    <div class="pcard">
+      <div class="pcard-bg">01</div>
+      <h3>Asistente de WhatsApp de Tuimagen Studio</h3>
+      <p>Asistente con IA que atiende consultas por WhatsApp y por chat web, en producción desde noviembre de 2026.</p>
+      <div class="ptags">
+        <span class="pt pt-g">Automatización</span>
+        <span class="pt pt-g">IA Aplicada</span>
+        <span class="pt pt-g">Bot IA</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-bg">02</div>
+      <h3>Estrategia de Contenido</h3>
+      <p>Pack de publicaciones para Instagram: carrusel educativo sobre IA, post de valores y Reel de lanzamiento con copywriting estratégico.</p>
+      <div class="ptags">
+        <span class="pt pt-c">Social Media</span>
+        <span class="pt pt-c">Copywriting</span>
+        <span class="pt pt-v">Estrategia</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-bg">03</div>
+      <h3>Infografía IA para Negocios</h3>
+      <p>Pieza visual que traduce IA a lenguaje simple para emprendedores: automatización, generación de contenido y análisis de datos.</p>
+      <div class="ptags">
+        <span class="pt pt-g">Infografía</span>
+        <span class="pt pt-g">Tech Comm</span>
+        <span class="pt pt-g">Educación</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-bg">04</div>
+      <h3>Propuesta Corporativa B2B</h3>
+      <p>Presentación de servicios en español para clientes. Estructura clara: problema → solución → acción.</p>
+      <div class="ptags">
+        <span class="pt pt-v">B2B</span>
+        <span class="pt pt-v">Comunicación Clara</span>
+        <span class="pt pt-v">Propuesta</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-bg">05</div>
+      <h3>Workspace IA en Notion</h3>
+      <p>Ecosistema completo: calendario editorial, banco de contenidos, métricas y recursos creativos — todo potenciado con IA.</p>
+      <div class="ptags">
+        <span class="pt pt-c">Notion</span>
+        <span class="pt pt-g">Productividad</span>
+        <span class="pt pt-v">Gestión IA</span>
+      </div>
+    </div>
   </div>
 
   <!-- SERVICIOS -->
@@ -257,6 +366,7 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
       <div class="svc-branch bv">TuimagenIA</div>
     </div>
   </div>
+  <p class="svc-extra">¿Tenés un café o un restaurante? COFREP es nuestro producto de cartas digitales por QR. <a href="https://cofrep.com/" target="_blank" rel="noopener">Conocer COFREP</a></p>
 
   <!-- CERTIFICACIONES -->
   <div class="sec"><div class="sec-line"></div><span class="sec-label">Certificaciones Google</span><div class="sec-line"></div></div>
@@ -268,7 +378,7 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
         <div class="cert-courses">Búsqueda, Medición, Display, Vídeo, Shopping basado en IA, Anuncios basados en IA, Aplicaciones, Creatividades y Ventas offline</div>
         <div class="cert-footer">
           <span class="cert-date">Oct – Nov 2026</span>
-          <span class="cert-verify">✓ Verificado</span>
+          <span class="cert-decl">Formación declarada</span>
         </div>
       </div>
     </div>
@@ -279,7 +389,7 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
         <div class="cert-courses">7 cursos · Fundamentos, Brainstorming, Investigación, Comunicación, Contenido, Datos, App Building</div>
         <div class="cert-footer">
           <span class="cert-date">Mar 2026</span>
-          <span class="cert-verify">✓ Verificado</span>
+          <span class="cert-decl">Formación declarada</span>
         </div>
       </div>
     </div>
@@ -290,7 +400,7 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
         <div class="cert-courses">8 cursos · Marketing Digital, Captación, Email, Analítica, E-commerce, Fidelización</div>
         <div class="cert-footer">
           <span class="cert-date">Abr 2026</span>
-          <span class="cert-verify">✓ Verificado</span>
+          <span class="cert-decl">Formación declarada</span>
         </div>
       </div>
     </div>
@@ -301,7 +411,7 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
         <div class="cert-courses">6 cursos · Fundamentos, Iniciación, Planificación, Ejecución, Agile, Capstone Real</div>
         <div class="cert-footer">
           <span class="cert-date">Mar 2026</span>
-          <span class="cert-verify">✓ Verificado</span>
+          <span class="cert-decl">Formación declarada</span>
         </div>
       </div>
     </div>
@@ -312,115 +422,8 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
         <div class="cert-courses">5 cursos · Intro IA, Productividad, Arte del Prompting, Uso Responsable, Tendencias</div>
         <div class="cert-footer">
           <span class="cert-date">Mar 2026</span>
-          <span class="cert-verify">✓ Verificado</span>
+          <span class="cert-decl">Formación declarada</span>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CLIENTES REALES -->
-  <div class="sec" id="clientes"><div class="sec-line"></div><span class="sec-label">Clientes reales</span><div class="sec-line"></div></div>
-  <div class="clientes">
-    <a class="ccard" href="casos/ac-taller/">
-      <img src="kit-ac-taller/img/foto-web-computadora.jpg" alt="Web de AC-Taller" loading="lazy">
-      <div class="cbody"><span class="clugar">Taller mecánico · Azul</span><h3>AC-Taller</h3>
-      <p>Web con dominio propio, 7 simuladores interactivos, curso gratuito de 5 módulos, reels, video de YouTube y propuesta de Google Ads.</p>
-      <div class="ptags"><span class="pt pt-c">Web</span><span class="pt pt-c">Google Ads</span><span class="pt pt-g">Contenido</span></div><span class="cver">Ver caso →</span></div>
-    </a>
-    <a class="ccard" href="casos/cata/">
-      <img src="regalo-cata/img/foto-web-computadora.jpg" alt="Web de Cata velas y aromas" loading="lazy">
-      <div class="cbody"><span class="clugar">Velas y aromas · Azul y Tandil</span><h3>Cata velas y aromas</h3>
-      <p>Su primera web, con dominio y Search Console, y una propuesta de Google Ads local para dos ciudades.</p>
-      <div class="ptags"><span class="pt pt-c">Web</span><span class="pt pt-c">Google Ads</span><span class="pt pt-c">SEO local</span></div><span class="cver">Ver caso →</span></div>
-    </a>
-    <a class="ccard" href="casos/maquies/">
-      <img src="casos/img/maquies-paso.jpg" alt="Propuesta para MAQUIES" loading="lazy">
-      <div class="cbody"><span class="clugar">Máquinas de coser · Adrogué</span><h3>MAQUIES</h3>
-      <p>Propuesta de mejora de la tienda con paso a paso, Google y Google Maps, y contenido listo: 2 reels, carrusel, posts y destacados.</p>
-      <div class="ptags"><span class="pt pt-c">Tienda online</span><span class="pt pt-c">Google</span><span class="pt pt-g">Instagram</span></div><span class="cver">Ver caso →</span></div>
-    </a>
-    <a class="ccard" href="casos/transmitiendo-vida/">
-      <img src="casos/img/tv-escritorio.jpg?v=2" alt="Web de Transmitiendo Vida" loading="lazy">
-      <div class="cbody"><span class="clugar">Iglesia · Temperley</span><h3>Transmitiendo Vida</h3>
-      <p>Web renovada en bordó, con agenda y avisos que se actualizan desde una planilla y vencen solos. La seguimos administrando.</p>
-      <div class="ptags"><span class="pt pt-c">Web</span><span class="pt pt-g">Google Sheets</span><span class="pt pt-g">Gestión</span></div><span class="cver">Ver caso →</span></div>
-    </a>
-    <a class="ccard" href="casos/apatheia/">
-      <img src="casos/img/ap-escritorio.jpg" alt="Carta digital de Apatheia Coffee" loading="lazy">
-      <div class="cbody"><span class="clugar">Cafetería · Azul</span><h3>Apatheia Coffee</h3>
-      <p>Carta digital por QR con sus fotos, en español e inglés, que la dueña actualiza desde Google Sheets.</p>
-      <div class="ptags"><span class="pt pt-c">Carta QR</span><span class="pt pt-g">Google Sheets</span><span class="pt pt-g">Bilingüe</span></div><span class="cver">Ver caso →</span></div>
-    </a>
-  </div>
-
-  <!-- PROYECTOS -->
-  <div class="sec" id="proyectos"><div class="sec-line"></div><span class="sec-label">Proyectos seleccionados</span><div class="sec-line"></div></div>
-  <div class="portfolio">
-    <a class="ccard ccard-ancha" href="casos/google-ads-bots/">
-      <img src="casos/google-ads-bots/portada.jpg" alt="Informe de la campaña de Google Ads" loading="lazy">
-      <div class="cbody"><span class="clugar">Google Ads · Campaña propia · Buenos Aires</span><h3>Análisis de campaña: Bots de WhatsApp con IA</h3>
-      <p>El informe que entregamos a cada cliente, aplicado a nuestra campaña de búsqueda: configuración, diagnóstico, intención de cada palabra clave, negativas, eficacia del anuncio, medición y plan de relanzamiento de 30 días.</p>
-      <div class="ptags"><span class="pt pt-c">Google Ads</span><span class="pt pt-c">Búsqueda</span><span class="pt pt-c">Diagnóstico</span><span class="pt pt-g">Informe PDF</span></div><span class="cver">Ver caso e informe →</span></div>
-    </a>
-    <div class="pcard pcard-full">
-      <div class="pcard-bg">01</div>
-      <h3>Mini auditorías de Google Ads</h3>
-      <p>Tres casos de estudio de dos páginas, hechos con información pública de las webs, no con clientes: un estudio jurídico de Córdoba, un centro odontológico de Buenos Aires y una farmacia con tienda online de Rosario. Cada uno incluye estructura de cuenta, grupos de anuncios, concordancias, negativas iniciales y extensiones.</p>
-      <div class="ptags">
-        <span class="pt pt-c">Google Ads</span>
-        <span class="pt pt-c">Auditoría</span>
-        <span class="pt pt-c">Palabras clave</span>
-        <span class="pt pt-c">Casos de estudio</span>
-      </div>
-    </div>
-    <div class="pcard">
-      <div class="pcard-bg">02</div>
-      <h3>Asistente de WhatsApp de Tuimagen Studio</h3>
-      <p>Asistente con IA que atiende consultas por WhatsApp y por chat web, en producción desde noviembre de 2026.</p>
-      <div class="ptags">
-        <span class="pt pt-g">Automatización</span>
-        <span class="pt pt-g">IA Aplicada</span>
-        <span class="pt pt-g">Bot IA</span>
-      </div>
-    </div>
-    <div class="pcard">
-      <div class="pcard-bg">03</div>
-      <h3>Estrategia de Contenido</h3>
-      <p>Pack de publicaciones para Instagram: carrusel educativo sobre IA, post de valores y Reel de lanzamiento con copywriting estratégico.</p>
-      <div class="ptags">
-        <span class="pt pt-c">Social Media</span>
-        <span class="pt pt-c">Copywriting</span>
-        <span class="pt pt-v">Estrategia</span>
-      </div>
-    </div>
-    <div class="pcard">
-      <div class="pcard-bg">04</div>
-      <h3>Infografía IA para Negocios</h3>
-      <p>Pieza visual que traduce IA a lenguaje simple para emprendedores: automatización, generación de contenido y análisis de datos.</p>
-      <div class="ptags">
-        <span class="pt pt-g">Infografía</span>
-        <span class="pt pt-g">Tech Comm</span>
-        <span class="pt pt-g">Educación</span>
-      </div>
-    </div>
-    <div class="pcard">
-      <div class="pcard-bg">05</div>
-      <h3>Propuesta Corporativa B2B</h3>
-      <p>Presentación de servicios en español para clientes. Estructura clara: problema → solución → acción.</p>
-      <div class="ptags">
-        <span class="pt pt-v">B2B</span>
-        <span class="pt pt-v">Comunicación Clara</span>
-        <span class="pt pt-v">Propuesta</span>
-      </div>
-    </div>
-    <div class="pcard">
-      <div class="pcard-bg">06</div>
-      <h3>Workspace IA en Notion</h3>
-      <p>Ecosistema completo: calendario editorial, banco de contenidos, métricas y recursos creativos — todo potenciado con IA.</p>
-      <div class="ptags">
-        <span class="pt pt-c">Notion</span>
-        <span class="pt pt-g">Productividad</span>
-        <span class="pt pt-v">Gestión IA</span>
       </div>
     </div>
   </div>
@@ -439,7 +442,7 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:0.75rem}
       <p>Google Ads, diseño y asistentes de WhatsApp en un solo lugar. Sin tecnicismos, sin vueltas. Escribime y empezamos.</p>
     </div>
     <div class="cta-actions">
-      <a href="https://wa.me/542281375390" target="_blank" rel="noopener noreferrer" class="cta-btn" aria-label="Contactar por WhatsApp">WhatsApp →</a>
+      <a href="https://tuimagenstudios.com/hablemos/?origen=portafolio" class="cta-btn" aria-label="Contarle mi proyecto a Natalia">Contarle mi proyecto a Natalia</a>
       <a href="/portfolio-natalia-garcia-tuimagen-studio-2026.pdf" download class="cta-link">⬇ Descargar portfolio profesional</a>
       <a href="/CV-Natalia-Garcia-Google-Ads-Junior.pdf" download class="cta-link">⬇ Descargar CV</a>
     </div>
